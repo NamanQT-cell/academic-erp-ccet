@@ -1,0 +1,45 @@
+# =============================================================================
+# Academic ERP — Python Dependencies
+# Python >= 3.11 required  |  Last updated: 2024
+# Install: pip install -r requirements.txt
+# =============================================================================
+
+# ── Web framework ─────────────────────────────────────────────────────────────
+fastapi==0.136.3
+uvicorn[standard]==0.49.0          # standard = includes uvloop + httptools
+python-multipart==0.0.32           # required for file / form uploads
+
+# ── Database (async) ──────────────────────────────────────────────────────────
+sqlalchemy==2.0.50                 # 2.x async ORM
+asyncpg==0.31.0                    # async PostgreSQL driver (used by SQLAlchemy)
+psycopg2-binary==2.9.12            # sync driver — used by Alembic migrations only
+alembic==1.18.4                    # schema migrations
+
+# ── Configuration & validation ────────────────────────────────────────────────
+pydantic==2.13.4
+pydantic-settings==2.14.1          # Settings class with .env support
+python-dotenv==1.2.2
+
+# ── Authentication ────────────────────────────────────────────────────────────
+python-jose[cryptography]==3.5.0   # JWT encode/decode
+passlib[bcrypt]==1.7.4             # password hashing
+bcrypt==5.0.0                      # bcrypt backend for passlib
+
+# ── Background tasks ──────────────────────────────────────────────────────────
+celery==5.6.3
+redis==8.0.0                       # Celery broker + result backend
+
+# ── PDF generation ────────────────────────────────────────────────────────────
+reportlab==4.5.1
+Pillow==12.2.0                     # image handling within ReportLab
+
+# ── HTTP client (for internal service calls) ──────────────────────────────────
+httpx==0.28.1
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+anyio==4.13.0                      # async primitives (used by FastAPI/Starlette)
+
+# ── Testing ───────────────────────────────────────────────────────────────────
+pytest==9.0.3
+pytest-asyncio==1.4.0
+httpx==0.28.1                      # async test client for FastAPI
